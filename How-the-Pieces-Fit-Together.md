@@ -10,12 +10,14 @@
 flowchart TD
     AI["AI Assistant + Editor (via .vscode/mcp.json)"]
     APP["Product Under Test (BASE_URL)"]
+    SPECS["Atlassian MCP — optional (Jira fix version, Confluence space, item key)"]
     DOCS["playwrightvibetesting/ (Procedure and Manual) + skills/ (4 rulebooks)"]
     ARTIFACTS["exploration-notes/ → test-cases/ → tests/pages/ + tests/*.spec.ts → bug-reports/BUG-*.md"]
     RUNNER["playwright.config.ts (local + .env) and .github/workflows/playwright.yml (CI + artifacts)"]
 
     AI -->|"drives live app"| APP
     APP -->|"DOM / snapshots"| AI
+    SPECS -.->|"definitions & acceptance criteria"| AI
     AI -->|"reads prompts and rules"| DOCS
     DOCS -->|"produces artifacts per feature"| ARTIFACTS
     ARTIFACTS -->|"executed by"| RUNNER

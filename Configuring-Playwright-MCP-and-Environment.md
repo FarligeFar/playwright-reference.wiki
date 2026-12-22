@@ -57,7 +57,19 @@ This uses Node's built-in `process.loadEnvFile` (available in Node.js 24), so no
 The template includes `.vscode/mcp.json` for VS Code-compatible MCP workflows.
 
 - **Playwright MCP (core requirement):** Uses `@playwright/mcp@latest` via `npx` so the assistant can open a real browser, inspect accessible roles/labels, and interact with your app.
-- **Optional MCP servers:** Depending on your team's tooling, `.vscode/mcp.json` may also contain entries for external documentation/issue trackers (such as Atlassian/Confluence/Jira). Keep and authenticate only the servers your product needs; remove any you don't use.
+- **Atlassian MCP (optional, included for spec-driven review):** Lets the assistant read Jira and Confluence directly instead of you copying requirements into chat.
+
+### Why Atlassian MCP Is Included
+
+Exploring the live app alone only tells you what the app *currently does* — not what it is *supposed to do*. With Atlassian MCP connected, reviewing the live app against specs and documentation becomes quick and direct: you can simply point the assistant at:
+
+- a **Jira fix version** (to review every change scheduled for a release),
+- a **Confluence space or page** (where product rules and feature definitions live), or
+- a specific **Jira item / issue key** (holding the acceptance criteria for the feature under test).
+
+That context feeds directly into **Step 1.3** of [PlayWrightVibeTestManual.md](https://github.com/FarligeFar/playwright-reference/blob/main/playwrightvibetesting/PlayWrightVibeTestManual.md) (*Check Coverage Against Requirements*), where the assistant checks **COVERAGE** (what wasn't explored yet) and **COMPLIANCE** (whether the live app matches or breaks each definition) — and later helps keep `Expected result` entries in your test matrix and bug reports grounded in the real specification.
+
+If your team does not use Jira or Confluence, simply remove or disable the Atlassian MCP entry in `.vscode/mcp.json` and pass local markdown specs or another issue tracker instead.
 
 ---
 

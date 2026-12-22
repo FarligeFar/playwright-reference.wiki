@@ -7,8 +7,10 @@
 ### Do I need VS Code or a specific AI model?
 No. The repository includes `.vscode/mcp.json` as a convenience for VS Code users, but the prompts, rulebooks, and workflow work with **any AI-capable editor or assistant that supports MCP** (and can read/write repo files and run terminal commands).
 
-### What if I don't use Atlassian (Jira / Confluence)?
-Atlassian/Confluence is completely optional. Step 1.3 of the Manual (*Check Coverage Against Requirements*) works with any requirements source — local markdown specs, PRDs, GitHub issues, or none at all. Simply remove or ignore any optional MCP server entries in `.vscode/mcp.json` that you don't need.
+### Why is Atlassian MCP in the repo, and what if I don't use it?
+Atlassian MCP is included so you can quickly review the live app **against the actual spec and documentation** without copy-pasting: just point the assistant at a **Jira fix version**, a **Confluence space/page**, or a specific **issue/item number** holding the definitions that should drive the review (Step 1.3 of the Manual). See **[Configuring Playwright, MCP & Environment](Configuring-Playwright-MCP-and-Environment#why-atlassian-mcp-is-included)** for details.
+
+If your team doesn't use Jira or Confluence, it is completely optional — remove or disable the Atlassian entry in `.vscode/mcp.json` and point Step 1.3 at local markdown specs, PRDs, GitHub issues, or skip it when no spec exists.
 
 ### Can I adopt this inside an existing Playwright suite?
 Yes. You don't have to replace your existing tests or config. Copy in `skills/` and `playwrightvibetesting/`, compare `playwright.config.ts` and `.github/workflows/playwright.yml` against yours, and start using the Manual on your next new feature.
@@ -32,6 +34,7 @@ No. `.playwright-mcp/` contains ephemeral local snapshots captured during MCP br
 | Term | Meaning in this repository |
 |---|---|
 | **Playwright MCP** | The Model Context Protocol browser server (`@playwright/mcp@latest`) that lets an AI assistant drive a real browser and inspect live DOM/accessibility snapshots. |
+| **Atlassian MCP** | Optional MCP server that lets the AI read **Jira** (fix versions, item keys) and **Confluence** (spaces, pages) directly to drive coverage and compliance reviews against specs. |
 | **Prompt-driven testing / Vibe testing** | Using structured prompts, live browser exploration, and reusable rulebooks to collaborate with an AI on end-to-end tests — always gated by human review. |
 | **Human review gate** | An explicit pause point where a human verifies AI output (exploration notes, test matrix, spec diff, triage verdict, bug report, or CI workflow) before moving on. |
 | **Skill / Rulebook** | One of the markdown instruction files in `skills/` that defines mandatory inputs, rules, output format, and self-checks for a recurring task. |
