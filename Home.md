@@ -2,6 +2,15 @@
 
 Welcome to the Wiki for **[playwright-reference](https://github.com/FarligeFar/playwright-reference)** — a reusable, prompt-driven starting point for building Playwright end-to-end tests with an AI assistant, **Playwright MCP**, and **human review gates**.
 
+## Why Use This?
+
+Most AI-generated UI tests fail for the same reasons: guessed selectors, weak assertions, missing edge cases, and flaky waits. This reference gives you a repeatable way to go from **zero to a trustworthy, CI-ready Playwright suite** without trading away quality:
+
+- **Faster setup:** Pre-configured Playwright, Node.js 24, `.env` loading, smoke test, and GitHub Actions CI baseline ready to copy into any product repo.
+- **Grounded in the real app:** Playwright MCP drives the live UI first so test design and selectors come from observed behavior — not guesswork.
+- **Consistent standards:** Four reusable rulebooks (`skills/`) enforce clean Page Objects, web-first assertions, isolated tests, evidence-based flake triage, and developer-ready bug reports.
+- **AI speed with human judgment:** Built-in review gates keep humans in control at every stage so known bugs stay visible (`test.fail()`) instead of being hidden.
+
 > **How this Wiki relates to the repository:** The canonical prompts, step-by-step checklists, and enforceable rulebooks live in the repository so they evolve alongside the code. This Wiki explains the **why**, the **mental model**, **onboarding paths**, a **worked example**, and **troubleshooting**.
 
 ---
