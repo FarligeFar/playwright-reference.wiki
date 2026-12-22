@@ -17,23 +17,14 @@
 
 ## The Core Loop
 
-```text
-1. Explore live UI (read-only via Playwright MCP)
-        │  → exploration-notes/<FEATURE>-exploration-notes.md
-        ▼
-2. Design test matrix (Positive, Negative, Edge, Regression)
-        │  → test-cases/<FEATURE>-test-cases.md
-        ▼
-3. Author light Page Object, fixtures & spec
-        │  → tests/pages/<FEATURE>Page.ts, tests/<spec>.spec.ts
-        ▼
-4. Critique & improve rulebooks
-        │  → updates to skills/test-authoring.md (not just one-off patches)
-        ▼
-5. Run, triage failures & report real bugs
-        │  → trace-backed REAL BUG vs. FLAKY TEST + bug-reports/BUG-*.md
-        ▼
-6. Maintain in CI (GitHub Actions)
+```mermaid
+flowchart TD
+    S1["1. Explore live UI (read-only via Playwright MCP)"] -->|"exploration-notes/*.md"| S2["2. Design test matrix (Positive, Negative, Edge, Regression)"]
+    S2 -->|"test-cases/*.md"| S3["3. Author light Page Object, fixtures and spec"]
+    S3 -->|"tests/pages/*.ts + tests/*.spec.ts"| S4["4. Critique and improve rulebooks"]
+    S4 -->|"Updates to skills/test-authoring.md"| S5["5. Run, triage failures and report real bugs"]
+    S5 -->|"REAL BUG vs. FLAKY TEST + bug-reports/BUG-*.md"| S6["6. Maintain in CI (GitHub Actions)"]
+    S6 -.->|"Next feature"| S1
 ```
 
 Each arrow includes a **human review gate** where you verify the output before letting the workflow move forward. See **[Human Review Gates & Quality Philosophy](Human-Review-Gates-and-Quality-Philosophy)** for the full breakdown.

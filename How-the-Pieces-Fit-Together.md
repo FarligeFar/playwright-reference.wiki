@@ -6,32 +6,19 @@
 
 ## Architecture Overview
 
-```text
-  ┌──────────────────────────┐       drives live app       ┌───────────────────┐
-  │  AI Assistant + Editor   │ ──────────────────────────► │  Product Under    │
-  │  (via .vscode/mcp.json)  │ ◄────────────────────────── │  Test (BASE_URL)  │
-  └────────────┬─────────────┘       DOM / snapshots       └───────────────────┘
-               │
-               │ reads prompts & rules from
-               ▼
-  ┌────────────────────────────────────────────────────────────────────────────┐
-  │  playwrightvibetesting/  (Procedure & Manual)                              │
-  │  skills/                 (4 enforceable rulebooks)                         │
-  └────────────┬───────────────────────────────────────────────────────────────┘
-               │
-               │ produces artifacts per feature
-               ▼
-  ┌────────────────────────────────────────────────────────────────────────────┐
-  │  exploration-notes/  →  test-cases/  →  tests/pages/ + tests/*.spec.ts     │
-  │                                      →  bug-reports/BUG-*.md               │
-  └────────────┬───────────────────────────────────────────────────────────────┘
-               │
-               │ executed by
-               ▼
-  ┌────────────────────────────────────────────────────────────────────────────┐
-  │  playwright.config.ts  (local + .env)                                      │
-  │  .github/workflows/playwright.yml  (GitHub Actions CI + artifacts)         │
-  └────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    AI["AI Assistant + Editor (via .vscode/mcp.json)"]
+    APP["Product Under Test (BASE_URL)"]
+    DOCS["playwrightvibetesting/ (Procedure and Manual) + skills/ (4 rulebooks)"]
+    ARTIFACTS["exploration-notes/ → test-cases/ → tests/pages/ + tests/*.spec.ts → bug-reports/BUG-*.md"]
+    RUNNER["playwright.config.ts (local + .env) and .github/workflows/playwright.yml (CI + artifacts)"]
+
+    AI -->|"drives live app"| APP
+    APP -->|"DOM / snapshots"| AI
+    AI -->|"reads prompts and rules"| DOCS
+    DOCS -->|"produces artifacts per feature"| ARTIFACTS
+    ARTIFACTS -->|"executed by"| RUNNER
 ```
 
 ---
