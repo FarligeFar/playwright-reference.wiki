@@ -18,12 +18,13 @@
 ## The Core Loop
 
 ```mermaid
+%%{init: {'flowchart': {'wrappingWidth': 420, 'nodeSpacing': 24, 'rankSpacing': 28}}}%%
 flowchart TD
-    S1["1. Explore live UI (read-only via Playwright MCP)"] -->|"exploration-notes/*.md"| S2["2. Design test matrix (Positive, Negative, Edge, Regression)"]
-    S2 -->|"test-cases/*.md"| S3["3. Author light Page Object, fixtures and spec"]
-    S3 -->|"tests/pages/*.ts + tests/*.spec.ts"| S4["4. Critique and improve rulebooks"]
-    S4 -->|"Updates to skills/test-authoring.md"| S5["5. Run, triage failures and report real bugs"]
-    S5 -->|"REAL BUG vs. FLAKY TEST + bug-reports/BUG-*.md"| S6["6. Maintain in CI (GitHub Actions)"]
+    S1["1. Explore live UI (Playwright MCP)"] -->|"exploration-notes/*.md"| S2["2. Design test matrix (POS, NEG, EDGE, Regression)"]
+    S2 -->|"test-cases/*.md"| S3["3. Author Page Object, fixtures and spec"]
+    S3 -->|"tests/pages/*.ts + tests/*.spec.ts"| S4["4. Critique and refine rulebooks"]
+    S4 -->|"skills/test-authoring.md"| S5["5. Run, triage and report real bugs"]
+    S5 -->|"REAL BUG vs. FLAKY TEST + bug-reports/"| S6["6. Maintain in CI (GitHub Actions)"]
     S6 -.->|"Next feature"| S1
 ```
 
